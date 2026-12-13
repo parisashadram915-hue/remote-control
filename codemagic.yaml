@@ -1,53 +1,31 @@
-# Codemagic CI/CD configuration for iOS IPA builds
-# Get free iOS builds at https://codemagic.io
-# Push this repo to GitHub/GitLab/Bitbucket and connect to Codemagic
+# Codemagic - Zero config, just works
+# 1. Push to GitHub
+# 2. Go to codemagic.io → Add app → Connect repo
+# 3. Select workflow "ios-unsigned" → Start build
+# 4. Download Runner-unsigned.ipa → Sign with esign
 
 workflows:
-  ios-build:
-    name: iOS Release Build
-    max_build_duration: 60
-    instance_type: mac_mini_m2
-    environment:
-      flutter: stable
-      xcode: latest
-      cocoapods: default
-    scripts:
-      - name: Install dependencies
-        script: |
-          flutter pub get
-      - name: Generate iOS config
-        script: |
-          flutter build ios --config-only --release --no-codesign
-      - name: Build IPA
-        script: |
-          flutter build ipa --release \
-            --export-options-plist=ios/ExportOptions.plist \
-            --build-name=1.0.0 \
-            --build-number=1
-    artifacts:
-      - build/ios/ipa/*.ipa
-      - build/ios/ipa/*.dSYM.zip
-    publishing:
-      email:
-        recipients:
-          - your-email@example.com
-        notify:
-          success: true
-          failure: true
-
-  ios-debug:
-    name: iOS Debug Build
+  ios-unsigned:
+    name: iOS Unsigned IPA (for esign)
     max_build_duration: 30
     instance_type: mac_mini_m2
     environment:
       flutter: stable
       xcode: latest
     scripts:
-      - name: Install dependencies
+      - name: Get packages
         script: flutter pub get
-      - name: Build Debug IPA
+      - name: Build unsigned
         script: |
-          flutter build ipa --debug \
-            --export-options-plist=ios/ExportOptions.plist
+          flutter build ios --debug --no-codesign
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          cp -R Runner.app Payload/
+          zip -r -q Runner-unsigned.ipa Payload
     artifacts:
-      - build/ios/ipa/*.ipa
+      - build/ios/iphoneos/Runner-unsigned.ipa
+    publishing:
+      email:
+        notify:
+          success: true
+          failure: false

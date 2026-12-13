@@ -1,0 +1,62 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+*.dart_tool/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flutter
+flutter_*.png
+flutter_*.jpg
+
+# Build outputs
+*.ipa
+*.apk
+*.aab
+*.app
+.dylib
+.exe
+
+# Windows
+build/windows/
+
+# macOS
+build/macos/
+
+# Linux
+build/linux/
+
+# Web
+build/web/
+
+# Secrets
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+*.properties
+secrets.*
+.env
+.env.local
+
+# Logs
+*.log
+*.out
+
+# Coverage
+coverage/
+*.lcov
+
+# Misc
+*.tmp
+*.temp

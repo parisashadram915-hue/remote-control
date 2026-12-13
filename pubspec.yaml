@@ -1,0 +1,52 @@
+name: remote_control
+description: Cross-platform remote control - iOS client + Windows server
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Networking
+  web_socket_channel: ^2.4.5
+  # State management
+  provider: ^6.1.2
+  # UI
+  flutter_animate: ^4.5.0
+  # Settings persistence
+  shared_preferences: ^2.2.3
+  # Permissions
+  permission_handler: ^11.3.1
+  # Local network discovery
+  multicast_dns: ^0.3.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # Build tools
+  flutter_launcher_icons: ^0.13.1
+
+# Windows desktop specific
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+
+# Platform configurations
+# iOS: Configured via Xcode/Info.plist
+# Windows: Configured via CMakeLists.txt
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon.png"
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "assets/icon.png"
+  windows:
+    generate: true
+    image_path: "assets/icon.png"
